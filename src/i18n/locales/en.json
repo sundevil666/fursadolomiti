@@ -71,7 +71,7 @@
       "title": "Partner hotels",
       "subtitle": "Book direct at hotel rates, with perks and personal recommendations from FursaDolomiti.",
       "viewAll": "View all hotels",
-      "bookWithBonus": "Book with a bonus",
+      "bookWithBonus": "Booking with bonus",
       "chaletBookWithBonus": "Booking with bonus",
       "bookingModal": {
         "requestTitle": "Request to {hotel}",
@@ -361,7 +361,7 @@
         {
           "id": 2,
           "title": "Go to the hotel website",
-          "text": "Click “Book with a bonus” to open the form and enter your details."
+          "text": "Click “Booking with bonus” to open the form and enter your details."
         },
         {
           "id": 3,
