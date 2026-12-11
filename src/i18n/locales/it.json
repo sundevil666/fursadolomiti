@@ -233,6 +233,17 @@
           "Ampia area spa con piscina interna, sauna e zona relax"
         ]
       },
+      "villaSofia": {
+        "name": "Villa Sofia",
+        "location": "Selva Val Gardena",
+        "description": "Un moderno ed esclusivo residence ai piedi della celebre pista Saslong, tra Santa Cristina Valgardena e Selva Val Gardena.",
+        "features": [
+          "Ski-in / Ski-out — a 200 metri dalle piste rossa e nera Saslong",
+          "5 appartamenti di alto livello per un massimo di 24 ospiti",
+          "Sauna privata e jacuzzi in due appartamenti",
+          "Spettacolare vista panoramica sul Sassolungo"
+        ]
+      },
       "villaCarolina": {
         "name": "Villa Carolina",
         "location": "Selva di Val Gardena",

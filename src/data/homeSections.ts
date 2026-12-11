@@ -345,6 +345,30 @@ export const hotelPreviews: HotelPreview[] = [
     },
   },
   {
+    id: 'villa-sofia',
+    publicationStatus: 'published',
+    category: 'chalet',
+    images: [
+      '/villa-sofia/villa-sofia-gallery-1.webp',
+      '/villa-sofia/villa-sofia-gallery-2.webp',
+      '/villa-sofia/villa-sofia-gallery-3.webp',
+      '/villa-sofia/villa-sofia-gallery-4.webp',
+    ],
+    promoCode: '',
+    bookingUrl: '',
+    bookingParams: {
+      promoCode: 'referral_code',
+    },
+    nameKey: 'home.hotels.villaSofia.name',
+    locationKey: 'home.hotels.villaSofia.location',
+    descriptionKey: 'home.hotels.villaSofia.description',
+    featuresKey: 'home.hotels.villaSofia.features',
+    bookingSuedtirol: {
+      id: '11792bb6-091b-4ef8-a5f6-c7ae20e0386d',
+      propertyId: 13582,
+    },
+  },
+  {
     id: 'villa-carolina',
     publicationStatus: 'published',
     bookingRequest: true,
