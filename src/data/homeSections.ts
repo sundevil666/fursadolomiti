@@ -366,7 +366,7 @@ export const hotelPreviews: HotelPreview[] = [
     bookingSuedtirol: {
       id: '11792bb6-091b-4ef8-a5f6-c7ae20e0386d',
       propertyId: 13582,
-      promotion: ['affiliate', 'fursadolomiti.com', 'villa_sofia_13582'],
+      promotion: ['affiliate', 'FursaDolomiti', 'villa_sofia_13582'],
     },
   },
   {
