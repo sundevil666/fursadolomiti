@@ -164,6 +164,7 @@ export default async function handler(request, response) {
   const emailImages = new Map([
     ['chalet-zenit', 'https://fursadolomiti.com/chalet-zenit/chalet-zenit1.png'],
     ['villa-carolina', 'https://fursadolomiti.com/villa-carolina/villa-carolina1.jpg'],
+    ['somont', 'https://fursadolomiti.com/somont/somont-2.webp'],
   ])
   const normalizedHotelImage = emailImages.get(normalizedHotelId) || String(hotelImage || '').trim()
   const normalizedLocale = String(locale || '').trim() || 'Not available'
@@ -177,6 +178,7 @@ export default async function handler(request, response) {
     ['chalet-lum-dor', 'info@lumdor.it'],
     ['chalet-invictus', 'info@chaletinvictus.it'],
     ['villa-carolina', 'info@villa-carolina.com'],
+    ['somont', 'info@hotelsomont.com'],
   ])
   const bookingMode = String(request.body?.bookingMode || '').trim()
   const hotelRecipient = !isWidgetTrackingEvent && !['widget', 'redirect'].includes(bookingMode) && hotelRecipients.get(normalizedHotelId)

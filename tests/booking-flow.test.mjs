@@ -15,7 +15,7 @@ const data = { exports: {}, URL }
 vm.runInNewContext(transpile(readFileSync('src/data/homeSections.ts', 'utf8').replaceAll('import.meta.env', '({})')), data)
 const hotels = data.exports.bookableHotelPreviews
 const code = transpile(source.replaceAll('import.meta.env', '({})') + `
-;globalThis.subject = { openBookingModal, closeBookingModal, submitBookingRequest, bookingStep,
+;globalThis.subject = { bookingButtonLabelKey, openBookingModal, closeBookingModal, submitBookingRequest, bookingStep,
  firstName, lastName, email, preferredDates, guests, privacyConsent, formStatus, formError, fieldErrors, clearFieldError, showWidget, isRequestHotel, bookingRedirectUrl };
 `)
 function setup(ok = true, allowTabs = true) {
@@ -77,6 +77,14 @@ test('every configured widget begins with personal details and opens only after 
     assert.equal(s.showWidget.value, false)
     assert.equal(s.email.value, '')
   }
+})
+
+test('Somont shows the request button', () => {
+  const { s } = setup()
+  const hotel = hotels.find(h => h.id === 'somont')
+  assert.equal(hotel.publicationStatus, 'published')
+  assert.equal(hotel.bookingRequest, true)
+  assert.equal(s.bookingButtonLabelKey(hotel), 'home.hotels.bookingModal.requestSubmit')
 })
 
 test('request-only hotels require dates and guests, then stay on confirmation', async () => {

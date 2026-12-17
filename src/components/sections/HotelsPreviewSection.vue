@@ -121,7 +121,7 @@ const isBookingSuedtirolHotel = computed(() => Boolean(activeBookingHotel.value?
 const isBookingExpertHotel = computed(() => Boolean(activeBookingHotel.value?.bookingExpert))
 const isBookingKrossHotel = computed(() => Boolean(activeBookingHotel.value?.bookingKross))
 const hasBookingWidget = (hotel: HotelPreview) => Boolean(hotel.bookingSuedtirol || hotel.bookingExpert || hotel.bookingKross)
-const bonusBookingHotelIds = new Set(['somont', 'diamant', 'luna-mondschein'])
+const bonusBookingHotelIds = new Set(['diamant', 'luna-mondschein'])
 const bookingButtonLabelKey = (hotel: HotelPreview) => {
   if (hotel.category === 'chalet' && hotel.id !== 'luxury-chalet-p') {
     return 'home.hotels.chaletBookWithBonus'

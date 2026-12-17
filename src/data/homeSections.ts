@@ -229,7 +229,8 @@ export const hotelPreviews: HotelPreview[] = [
   },
   {
     id: 'somont',
-    publicationStatus: 'preview',
+    publicationStatus: 'published',
+    bookingRequest: true,
     category: 'fourStar',
     images: ['/somont/somont-2.webp', '/somont/somont-3.webp', '/somont/somont-4.webp', '/somont/somont-1.webp'],
     promoCode: '',

@@ -156,7 +156,7 @@ test('widget and link submissions send only admin and guest mail in the selected
 
 test('email requests validate dates and guest count even without a hotel recipient', async () => {
   for (const fields of [{ preferredDates: '' }, { guests: 0 }, { guests: 1.5 }, { guests: 101 }]) {
-    const { status, sent } = await run('en', false, { hotelId: 'somont', bookingMode: 'request', ...fields })
+    const { status, sent } = await run('en', false, { hotelId: 'no-recipient', bookingMode: 'request', ...fields })
     assert.equal(status, 400)
     assert.equal(sent.length, 0)
   }
