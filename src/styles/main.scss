@@ -4891,73 +4891,10 @@ body.is-booking-modal-open {
     }
 
     &__menu-button {
-      position: relative;
       display: inline-flex;
       width: 46px;
       height: 46px;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 28% 20%, rgb(255 255 255 / 94%), transparent 36%),
-        linear-gradient(135deg, #f7edd6, #e5d9c3);
-      color: #145d4f;
-      box-shadow:
-        0 10px 22px rgb(5 38 35 / 11%),
-        inset 0 1px 0 rgb(255 255 255 / 78%);
-      transition:
-        background 320ms ease,
-        box-shadow 320ms ease,
-        color 240ms ease,
-        transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
-
-      &::before {
-        position: absolute;
-        inset: -40%;
-        background: linear-gradient(
-          120deg,
-          transparent 30%,
-          rgb(255 255 255 / 60%) 48%,
-          transparent 66%
-        );
-        opacity: 0;
-        transform: translateX(-36%) rotate(18deg);
-        transition:
-          opacity 260ms ease,
-          transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
-        content: '';
-      }
-
-      .q-icon {
-        position: relative;
-        z-index: 1;
-        font-size: 24px;
-        transition:
-          opacity 220ms ease,
-          transform 360ms cubic-bezier(0.16, 1, 0.3, 1);
-      }
-
-      &:hover,
-      &:focus-visible {
-        color: #083f36;
-
-        &::before {
-          opacity: 1;
-          transform: translateX(36%) rotate(18deg);
-        }
-      }
-
-      &--open {
-        background:
-          radial-gradient(circle at 28% 20%, rgb(255 255 255 / 90%), transparent 34%),
-          linear-gradient(135deg, #f7edd6, #e3d6bf);
-        color: #0c463d;
-        box-shadow:
-          0 10px 22px rgb(5 38 35 / 12%),
-          inset 0 1px 0 rgb(255 255 255 / 74%);
-
-        .q-icon {
-          transform: rotate(90deg) scale(0.94);
-        }
-      }
+      color: #175445;
     }
 
     &__mobile-menu {

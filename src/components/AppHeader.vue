@@ -141,16 +141,22 @@ onBeforeUnmount(() => {
 
       <q-btn
         class="app-header__menu-button"
-        :class="{ 'app-header__menu-button--open': isMobileMenuOpen }"
         flat
-        round
         dense
-        :icon="isMobileMenuOpen ? 'close' : 'menu'"
         :aria-label="isMobileMenuOpen ? t('app.closeMenu') : t('app.openMenu')"
         :aria-expanded="isMobileMenuOpen"
         aria-controls="app-header-mobile-menu"
         @click="isMobileMenuOpen = !isMobileMenuOpen"
-      />
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            :d="isMobileMenuOpen ? 'M5 5L19 19M5 19L19 5' : 'M3 12H21M3 6H21M3 18H21'"
+            stroke="currentColor"
+            stroke-width="1"
+            stroke-linecap="round"
+          />
+        </svg>
+      </q-btn>
     </q-toolbar>
 
     <Transition name="header-menu">
