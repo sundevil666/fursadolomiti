@@ -29,6 +29,8 @@
     'Segoe UI',
     sans-serif;
   color: var(--green);
+
+  font-family: 'Playfair Display', serif;
 }
 
 * {
