@@ -5030,11 +5030,7 @@ body.is-booking-modal-open {
       width: 100%;
       margin-top: 30px;
       padding-left: 44px;
-
-      blockquote,
-      figcaption {
-        max-width: none;
-      }
+      margin-left: 0;
     }
 
     &__photo {
@@ -6126,9 +6122,21 @@ body.is-booking-modal-open {
       width: 100%;
       padding: 0;
   }
+  .hero-card {
+    left: 40px;
+    bottom: 0;
+    transform: translateX(0);
+    width: calc(100% - 80px);
+  }
 }
 
 @media (max-width: 640px) {
+  .hero-card {
+    left: 20px;
+    bottom: 0;
+    transform: translateX(0);
+    width: calc(100% - 40px);
+  }
   .personal-selection {
     &__content {
       grid-template-columns:
