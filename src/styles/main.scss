@@ -6521,8 +6521,51 @@ body.is-booking-modal-open {
   .personal-selection__video p {
     width: 100%;
   }
-  .hero-card__secondary {
-    display: none;
+  .hero-slider .hero-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 100px;
+    box-shadow: inset 0 -1px #cbbfb5;
+
+    &__quote {
+      display: none;
+    }
+
+    &__body {
+      display: contents;
+    }
+
+    &__copy {
+      padding: 20px;
+
+      p {
+        max-width: none;
+        font-size: 13px;
+      }
+    }
+
+    &__photo {
+      grid-area: 1 / 2;
+      width: 100%;
+      min-height: 159px;
+    }
+
+    &__actions {
+      grid-column: 1 / -1;
+      margin: 0;
+      padding: 16px 20px;
+      box-shadow: inset 0 1px #cbbfb5;
+    }
+
+    &__primary {
+      width: 100%;
+      min-height: 47px;
+      font-size: 15px;
+      background: #175445;
+    }
+
+    &__secondary {
+      display: none;
+    }
   }
 
   .hotels-section {
