@@ -9,13 +9,14 @@ import handler from '../api/send-email.js'
 Object.assign(process.env, { SMTP_HOST: 'test.invalid', SMTP_USERNAME: 'sender@example.com', SMTP_PASSWORD: 'mock' })
 nodemailer.createTransport = () => ({ sendMail: async () => ({ accepted: ['test@example.com'], rejected: [] }) })
 
-const source = readFileSync('src/components/sections/HotelsPreviewSection.vue', 'utf8').match(/<script setup lang="ts">([\s\S]*?)<\/script>/)[1]
+const component = readFileSync('src/components/sections/HotelsPreviewSection.vue', 'utf8')
+const source = component.match(/<script setup lang="ts">([\s\S]*?)<\/script>/)[1]
 const transpile = source => ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText
 const data = { exports: {}, URL }
 vm.runInNewContext(transpile(readFileSync('src/data/homeSections.ts', 'utf8').replaceAll('import.meta.env', '({})')), data)
 const hotels = data.exports.bookableHotelPreviews
 const code = transpile(source.replaceAll('import.meta.env', '({})') + `
-;globalThis.subject = { bookingButtonLabelKey, openBookingModal, closeBookingModal, submitBookingRequest, bookingStep,
+;globalThis.subject = { openBookingModal, closeBookingModal, submitBookingRequest, bookingStep,
  firstName, lastName, email, preferredDates, guests, privacyConsent, formStatus, formError, fieldErrors, clearFieldError, showWidget, isRequestHotel, bookingRedirectUrl };
 `)
 function setup(ok = true, allowTabs = true) {
@@ -79,12 +80,25 @@ test('every configured widget begins with personal details and opens only after 
   }
 })
 
-test('Somont shows the request button', () => {
-  const { s } = setup()
+test('Somont is published with request booking', () => {
   const hotel = hotels.find(h => h.id === 'somont')
   assert.equal(hotel.publicationStatus, 'published')
   assert.equal(hotel.bookingRequest, true)
-  assert.equal(s.bookingButtonLabelKey(hotel), 'home.hotels.bookingModal.requestSubmit')
+})
+
+test('all accommodation cards use the same localized bonus booking label', () => {
+  const [, expression] = component.match(/@click.stop="openBookingModal\(hotel.id\)"\s*>\s*<AnimatedText :text="([^"]+)"/)
+  for (const [locale, expected] of Object.entries({
+    ru: 'Бронировать с бонусом',
+    en: 'Booking with bonus',
+    it: 'Prenotare con bonus',
+  })) {
+    const messages = JSON.parse(readFileSync(`src/i18n/locales/${locale}.json`, 'utf8'))
+    const t = key => key.split('.').reduce((value, part) => value[part], messages)
+    for (const hotel of hotels) {
+      assert.equal(vm.runInNewContext(expression, { hotel, t }), expected, `${locale}: ${hotel.id}`)
+    }
+  }
 })
 
 test('request-only hotels require dates and guests, then stay on confirmation', async () => {
