@@ -378,7 +378,6 @@ export const hotelPreviews: HotelPreview[] = [
     images: [
       'villa-carolina/villa-carolina1.jpg',
       'villa-carolina/villa-carolina2.jpg',
-      'villa-carolina/villa-carolina3.jpg',
       'villa-carolina/villa-carolina5.jpg',
       'villa-carolina/villa-carolina6.jpg',
       'villa-carolina/villa-carolina7.jpg',
