@@ -1,3 +1,4 @@
+import selva from '../php/selva.json' with { type: 'json' }
 import nodemailer from 'nodemailer'
 import { randomUUID } from 'node:crypto'
 
@@ -11,7 +12,7 @@ export function validateSkiRental(body) {
   if (!readRentalText(body.firstName)) fieldErrors.firstName = 'required'
   if (!email) fieldErrors.email = 'required'
   else if (!emailPattern.test(email)) fieldErrors.email = 'email'
-  if (!['ortisei', 'santaCristina', 'selva'].includes(body.location)) {
+  if (body.location !== 'selva') {
     fieldErrors.location = 'required'
   }
   if (body.privacyConsent !== true) fieldErrors.privacyConsent = 'consent'
@@ -125,6 +126,25 @@ export default async function handler(request, response) {
       })
       if (delivery.accepted?.length !== recipients.length || delivery.rejected?.length) {
         return response.status(502).json({ error: 'Rental email was not accepted by every recipient' })
+      }
+      const locale = ['ru', 'it'].includes(request.body.locale) ? request.body.locale : 'en'
+      const copy = selva[locale]
+      const message = copy.paragraphs.join('\n\n')
+      let guestText = message.replaceAll('**', '')
+      let html = escapeHtml(message).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replaceAll('\n', '<br>')
+      for (const [key, [label, url]] of Object.entries(selva.links)) {
+        guestText = guestText.replace(key, label + ': ' + url)
+        html = html.replace(key, '<a href="' + escapeHtml(url) + '">' + escapeHtml(label) + '</a>')
+      }
+      const guest = await createTransport().sendMail({
+        from: `FursaDolomiti <${smtpFromEmail}>`,
+        to: readRentalText(request.body.email),
+        subject: copy.subject,
+        text: guestText,
+        html,
+      })
+      if (guest.accepted?.length !== 1 || guest.rejected?.length) {
+        return response.status(502).json({ error: 'Rental guest email delivery failed' })
       }
       return response.status(200).json({ ok: true })
     } catch {

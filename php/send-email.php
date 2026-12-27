@@ -263,7 +263,7 @@ if ($isSkiRentalRequest || $validationOnly) {
     if ($readText($requestBody['firstName'] ?? null) === '') $fieldErrors['firstName'] = 'required';
     if ($email === '') $fieldErrors['email'] = 'required';
     elseif (preg_match($emailPattern . 'u', $email) !== 1) $fieldErrors['email'] = 'email';
-    if (!in_array($requestBody['location'] ?? null, ['ortisei', 'santaCristina', 'selva'], true)) {
+    if (($requestBody['location'] ?? null) !== 'selva') {
         $fieldErrors['location'] = 'required';
     }
     if (($requestBody['privacyConsent'] ?? null) !== true) $fieldErrors['privacyConsent'] = 'consent';
@@ -326,6 +326,21 @@ if ($isSkiRentalRequest) {
         '<p>' . str_replace("\n", '<br>', escapeHtmlValue($text)) . '</p>'
     );
     if (!$delivery['ok']) jsonResponse(502, ['error' => 'Rental email delivery failed']);
+
+    $selva = json_decode(file_get_contents(__DIR__ . '/selva.json'), true, 512, JSON_THROW_ON_ERROR);
+    $locale = in_array($requestBody['locale'] ?? null, ['ru', 'it'], true) ? $requestBody['locale'] : 'en';
+    $copy = $selva[$locale];
+    $message = implode("\n\n", $copy['paragraphs']);
+    $guestText = str_replace('**', '', $message);
+    $html = preg_replace('/\*\*(.*?)\*\*/', '<strong>$1</strong>', escapeHtmlValue($message));
+    $html = str_replace("\n", '<br>', $html);
+    foreach ($selva['links'] as $key => [$label, $url]) {
+        $guestText = str_replace($key, $label . ': ' . $url, $guestText);
+        $link = '<a href="' . escapeHtmlValue($url) . '">' . escapeHtmlValue($label) . '</a>';
+        $html = str_replace($key, $link, $html);
+    }
+    $guest = sendSmtpEmail($smtpConfig, [$email], $copy['subject'], $guestText, $html);
+    if (!$guest['ok']) jsonResponse(502, ['error' => 'Rental guest email delivery failed']);
     jsonResponse(200, ['ok' => true]);
 }
 

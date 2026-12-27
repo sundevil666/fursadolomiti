@@ -293,20 +293,36 @@ test('consent must be explicitly granted before any email is sent', async () => 
   }
 })
 
-test('Vercel sends a valid ski rental request only to Fursa and Sundevil', async () => {
+test('Vercel sends a valid ski rental request to admins and the guest', async () => {
   const rental = {
     eventType: 'ski_rental_request',
-    location: 'ortisei',
+    location: 'selva',
     arrival: '2026-12-13',
     quantity: '3',
   }
   const { status, sent } = await run('ru', false, rental)
   assert.equal(status, 200)
-  assert.equal(sent.length, 1)
+  assert.equal(sent.length, 2)
   assert.deepEqual(sent[0].to, ['booking@fursadolomiti.com', 'sundevildi@gmail.com'])
-  for (const value of ['Ортизеи', body.email, '2026-12-13', 'Количество комплектов: 3']) {
+  for (const value of ['Сельва-ди-Валь-Гардена', body.email, '2026-12-13', 'Количество комплектов: 3']) {
     assert.ok(sent[0].text.includes(value))
   }
+
+  for (const [locale, greeting] of Object.entries({ en: 'Hello!', it: 'Buongiorno!', ru: 'Добрый день!' })) {
+    const guest = (await run(locale, false, rental)).sent[1]
+    assert.equal(guest.to, body.email)
+    assert.ok(guest.text.startsWith(greeting))
+    assert.ok(guest.text.includes('shopid=100040&discode=fursadolomiti'))
+    assert.ok(guest.html.includes('shopid=100040&amp;discode=fursadolomiti'))
+    assert.equal(guest.html.match(/<a href=/g).length, 3)
+    assert.match(guest.html, /15%.*10%.*<strong>FursaDolomiti<\/strong>/)
+  }
+  for (const location of ['ortisei', 'santaCristina']) {
+    const blocked = await run('en', false, { ...rental, location })
+    assert.equal(blocked.status, 400)
+    assert.deepEqual(blocked.sent, [])
+  }
+  assert.equal((await run('en', true, rental)).status, 502)
 
   const invalid = await run('ru', false, { ...rental, privacyConsent: false })
   assert.equal(invalid.status, 400)

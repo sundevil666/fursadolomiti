@@ -3,7 +3,7 @@ import { nextTick, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import SkiRentalFieldError from './SkiRentalFieldError.vue'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const submitted = ref(false)
 const locations = ['ortisei', 'santaCristina', 'selva']
 
@@ -54,6 +54,7 @@ const submitForm = async (event: SubmitEvent) => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         eventType: 'ski_rental_request',
+        locale: locale.value,
         firstName: values.get('firstName'),
         lastName: values.get('lastName'),
         email: values.get('email'),
@@ -163,6 +164,7 @@ const submitForm = async (event: SubmitEvent) => {
                   type="radio"
                   name="location"
                   :value="option"
+                  :disabled="option !== 'selva'"
                   v-bind="errorAttributes('location')"
                   required
                   @change="clearError('location')"
@@ -375,6 +377,11 @@ legend {
   display: grid;
   gap: 16px;
   padding: 14px 21px 16px;
+}
+
+.ski-rental__options label:has(input[disabled]) {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .ski-rental__options label,

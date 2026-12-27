@@ -1,0 +1,56 @@
+{
+  "en": {
+    "subject": "FursaDolomiti — Ski and snowboard rental discounts in Selva",
+    "paragraphs": [
+      "Hello!",
+      "I'm Tatiana, the founder of FursaDolomiti. Thank you so much for visiting my website and getting in touch! I'll be happy to help you enjoy your ski holiday in Val Gardena.",
+      "For your ski or snowboard rental, I work with my trusted local partner, **Dolomiti Adventures – Ski & Snowboard Rental**, conveniently located in the centre of Selva Val Gardena.",
+      "📍 **Address:** Str. Meisules 242, 39048 Selva Val Gardena, Italy",
+      "🗺️ **Google Maps & Directions:**\n{maps}",
+      "🌐 **Official website:**\n{website}",
+      "🏂 **Online booking:**\n{booking}",
+      "Thanks to my partnership, you can enjoy the following discounts:",
+      "• **15% discount** when booking your snowboard or ski equipment online.\n• **10% discount** when renting your equipment directly at the shop. Simply mention the promotional code **FursaDolomiti** at the checkout before paying.",
+      "I wish you a wonderful holiday in Val Gardena!",
+      "Best Regards,",
+      "Tatiana Fursa"
+    ]
+  },
+  "it": {
+    "subject": "FursaDolomiti — Sconti sul noleggio di sci e snowboard a Selva",
+    "paragraphs": [
+      "Buongiorno!",
+      "Sono Tatiana, fondatrice di FursaDolomiti. La ringrazio per aver visitato il mio sito e per avermi contattata! Sarò felice di aiutarla a organizzare al meglio la sua vacanza sulla neve in Val Gardena.",
+      "Per il noleggio di sci e snowboard collaboro con il mio partner di fiducia, **Dolomiti Adventures – Ski & Snowboard Rental**, situato nel centro di Selva Val Gardena.",
+      "📍 **Indirizzo:** Str. Meisules 242, 39048 Selva Val Gardena, Italia",
+      "🗺️ **Google Maps e indicazioni stradali:**\n{maps}",
+      "🌐 **Sito ufficiale:**\n{website}",
+      "🏂 **Prenotazione online:**\n{booking}",
+      "Grazie alla mia collaborazione con questo noleggio, potrà usufruire dei seguenti sconti:",
+      "• **15% di sconto** prenotando online l'attrezzatura da sci o snowboard.\n• **10% di sconto** noleggiando l'attrezzatura direttamente in negozio. Basterà comunicare il codice promozionale **FursaDolomiti** prima di effettuare il pagamento.",
+      "Le auguro una splendida vacanza in Val Gardena!",
+      "Un caro saluto,\n**Tatiana Fursa**"
+    ]
+  },
+  "ru": {
+    "subject": "FursaDolomiti — Скидки на прокат лыж и сноубордов в Сельве",
+    "paragraphs": [
+      "Добрый день!",
+      "Меня зовут Татьяна, я основатель FursaDolomiti. Большое спасибо, что посетили мой сайт и связались со мной! Буду рада помочь вам организовать прекрасный горнолыжный отдых в Валь-Гардене.",
+      "По вопросам проката лыж и сноубордов я сотрудничаю со своим проверенным партнёром **Dolomiti Adventures – Ski & Snowboard Rental**, который находится в центре Сельва-Валь-Гардены.",
+      "📍 **Адрес:** Str. Meisules 242, 39048 Selva Val Gardena, Италия",
+      "🗺️ **Google Maps и маршрут:**\n{maps}",
+      "🌐 **Официальный сайт:**\n{website}",
+      "🏂 **Онлайн-бронирование:**\n{booking}",
+      "Благодаря моему сотрудничеству с этим прокатом вы можете воспользоваться следующими скидками:",
+      "• **Скидка 15%** при онлайн-бронировании горнолыжного оборудования или сноуборда.\n• **Скидка 10%** при аренде оборудования непосредственно в магазине. Для получения скидки достаточно назвать промокод **FursaDolomiti** перед оплатой.",
+      "Желаю вам прекрасного отдыха в Валь-Гардене!",
+      "С наилучшими пожеланиями,\n**Татьяна Фурса**"
+    ]
+  },
+  "links": {
+    "{maps}": ["Google Maps", "https://www.google.com/maps/search/?api=1&query=Dolomiti+Adventures+Selva+Val+Gardena"],
+    "{website}": ["Winter 26-27 — Dolomiti Adventures shop - HERO Shop", "https://www.dolomiti-adventures.com/"],
+    "{booking}": ["Easyrent", "https://easyresv3.wintersteiger.at/index_easyrent.php?shopid=100040&discode=fursadolomiti"]
+  }
+}
