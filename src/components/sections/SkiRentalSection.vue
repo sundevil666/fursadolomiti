@@ -6,6 +6,8 @@ import SkiRentalFieldError from './SkiRentalFieldError.vue'
 const { t, locale } = useI18n()
 const submitted = ref(false)
 const locations = ['ortisei', 'santaCristina', 'selva']
+const isLocationAvailable = (location: string) => location === 'selva'
+const defaultLocation = locations.find(isLocationAvailable)
 
 const fields = ['firstName', 'email', 'location', 'privacyConsent'] as const
 type RentalField = (typeof fields)[number]
@@ -164,7 +166,8 @@ const submitForm = async (event: SubmitEvent) => {
                   type="radio"
                   name="location"
                   :value="option"
-                  :disabled="option !== 'selva'"
+                  :disabled="!isLocationAvailable(option)"
+                  :defaultChecked="option === defaultLocation"
                   v-bind="errorAttributes('location')"
                   required
                   @change="clearError('location')"
