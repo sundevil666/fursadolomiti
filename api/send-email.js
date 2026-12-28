@@ -1,4 +1,4 @@
-import selva from '../php/selva.json' with { type: 'json' }
+import rentals from '../php/rental-emails.json' with { type: 'json' }
 import nodemailer from 'nodemailer'
 import { randomUUID } from 'node:crypto'
 
@@ -6,13 +6,17 @@ const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 const readRentalText = (value) => (typeof value === 'string' ? value.trim() : '')
 
+export const availableRentalLocations = ['ortisei', 'selva'].filter(
+  (location) => rentals[location].links['{booking}'][1].startsWith('https://'),
+)
+
 export function validateSkiRental(body) {
   const fieldErrors = {}
   const email = readRentalText(body.email)
   if (!readRentalText(body.firstName)) fieldErrors.firstName = 'required'
   if (!email) fieldErrors.email = 'required'
   else if (!emailPattern.test(email)) fieldErrors.email = 'email'
-  if (body.location !== 'selva') {
+  if (!availableRentalLocations.includes(body.location)) {
     fieldErrors.location = 'required'
   }
   if (body.privacyConsent !== true) fieldErrors.privacyConsent = 'consent'
@@ -101,26 +105,24 @@ export default async function handler(request, response) {
     })
 
   if (isSkiRentalRequest) {
-    const locations = {
-      ortisei: 'Ортизеи',
-      santaCristina: 'Санта-Кристина-Вальгардена',
-      selva: 'Сельва-ди-Валь-Гардена',
+    const email = readRentalText(request.body.email)
+    const rental = rentals[request.body.location]
+    const details = (fields) => {
+      const lines = []
+      for (const key of ['firstName', 'lastName', 'email', 'location', 'arrival', 'quantity']) {
+        const value = key === 'location' ? fields[request.body.location] : readRentalText(request.body[key])
+        if (value) lines.push(`${fields[key]}: ${value}`)
+      }
+      return [...lines, fields.consent].join('\n')
     }
-    const text = [
-      `Имя: ${readRentalText(request.body.firstName)}`,
-      `Фамилия: ${readRentalText(request.body.lastName) || '—'}`,
-      `Email: ${readRentalText(request.body.email)}`,
-      `Место проката: ${locations[request.body.location]}`,
-      `Дата приезда: ${readRentalText(request.body.arrival) || '—'}`,
-      `Количество комплектов: ${readRentalText(request.body.quantity) || '—'}`,
-      'Согласие на обработку данных: да',
-    ].join('\n')
+    const text = details(rentals.fields.ru)
 
     try {
       const delivery = await createTransport().sendMail({
         from: `FursaDolomiti <${smtpFromEmail}>`,
         to: recipients,
-        subject: '[Vercel] Заявка на прокат лыж и сноубордов',
+        replyTo: email,
+        subject: '[Vercel] Администратору · Заявка на прокат лыж и сноубордов',
         text,
         html: `<p>${escapeHtml(text).replaceAll('\n', '<br>')}</p>`,
       })
@@ -128,23 +130,43 @@ export default async function handler(request, response) {
         return response.status(502).json({ error: 'Rental email was not accepted by every recipient' })
       }
       const locale = ['ru', 'it'].includes(request.body.locale) ? request.body.locale : 'en'
-      const copy = selva[locale]
+      const copy = rental[locale]
       const message = copy.paragraphs.join('\n\n')
       let guestText = message.replaceAll('**', '')
       let html = escapeHtml(message).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replaceAll('\n', '<br>')
-      for (const [key, [label, url]] of Object.entries(selva.links)) {
+      for (const [key, [label, url]] of Object.entries(rental.links)) {
         guestText = guestText.replace(key, label + ': ' + url)
         html = html.replace(key, '<a href="' + escapeHtml(url) + '">' + escapeHtml(label) + '</a>')
       }
-      const guest = await createTransport().sendMail({
+      const fields = rentals.fields[locale]
+      const summary = details(fields)
+      const guestLabel = { ru: 'Гостю', en: 'For our guest', it: 'Al nostro ospite' }[locale]
+      const guestMail = {
         from: `FursaDolomiti <${smtpFromEmail}>`,
-        to: readRentalText(request.body.email),
-        subject: copy.subject,
-        text: guestText,
-        html,
-      })
+        subject: `[Vercel] ${guestLabel} · ${copy.subject}`,
+        text: `${guestText}\n\n${fields.title}\n${summary}`,
+        html: `${html}<hr><strong>${escapeHtml(fields.title)}</strong><br>${escapeHtml(summary).replaceAll('\n', '<br>')}`,
+      }
+      const copyRecipients = recipients.filter((recipient) => recipient !== email.toLowerCase())
+      const transporter = createTransport()
+      const guest = await transporter.sendMail({ ...guestMail, to: email })
       if (guest.accepted?.length !== 1 || guest.rejected?.length) {
         return response.status(502).json({ error: 'Rental guest email delivery failed' })
+      }
+      if (copyRecipients.length) {
+        // A preview failure should not prompt the guest to submit a second request.
+        try {
+          const preview = await transporter.sendMail({
+            ...guestMail,
+            to: copyRecipients,
+            subject: `[Vercel] Гостю · ${copy.subject}`,
+          })
+          if (preview.accepted?.length !== copyRecipients.length || preview.rejected?.length) {
+            console.error('Rental guest copy was not accepted by every administrator')
+          }
+        } catch {
+          console.error('Rental guest copy delivery failed')
+        }
       }
       return response.status(200).json({ ok: true })
     } catch {

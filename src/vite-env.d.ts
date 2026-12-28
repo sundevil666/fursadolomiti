@@ -10,3 +10,5 @@ interface ImportMeta {
 }
 
 declare const __SKI_RENTAL_VERCEL__: boolean
+
+declare const __RENTAL_LOCATIONS__: string[]

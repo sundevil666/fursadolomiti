@@ -4,7 +4,7 @@ import vue from '@vitejs/plugin-vue'
 import { quasar, transformAssetUrls } from '@quasar/vite-plugin'
 import { defineConfig } from 'vite'
 
-import { validateSkiRental } from './api/send-email.js'
+import { availableRentalLocations, validateSkiRental } from './api/send-email.js'
 
 export default defineConfig({
   plugins: [
@@ -48,6 +48,7 @@ export default defineConfig({
     },
   },
   define: {
+    __RENTAL_LOCATIONS__: JSON.stringify(availableRentalLocations),
     __SKI_RENTAL_VERCEL__: JSON.stringify(process.env.VERCEL === '1'),
   },
   css: {

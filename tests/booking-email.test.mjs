@@ -302,30 +302,59 @@ test('Vercel sends a valid ski rental request to admins and the guest', async ()
   }
   const { status, sent } = await run('ru', false, rental)
   assert.equal(status, 200)
-  assert.equal(sent.length, 2)
+  assert.equal(sent.length, 3)
   assert.deepEqual(sent[0].to, ['booking@fursadolomiti.com', 'sundevildi@gmail.com'])
-  for (const value of ['Сельва-ди-Валь-Гардена', body.email, '2026-12-13', 'Количество комплектов: 3']) {
+  for (const value of ['Сельва-ди-Валь-Гардена', body.email, '2026-12-13', 'Количество человек: 3']) {
     assert.ok(sent[0].text.includes(value))
   }
 
   for (const [locale, greeting] of Object.entries({ en: 'Hello!', it: 'Buongiorno!', ru: 'Добрый день!' })) {
-    const guest = (await run(locale, false, rental)).sent[1]
+    const [admin, guest, preview] = (await run(locale, false, rental)).sent
+    assert.match(admin.subject, /^\[Vercel\] Администратору/)
+    assert.match(preview.subject, /^\[Vercel\] Гостю/)
+    assert.deepEqual(preview.to, admin.to)
+    assert.equal(preview.text, guest.text)
+    assert.equal(preview.html, guest.html)
     assert.equal(guest.to, body.email)
+    const quantity = { en: 'Number of people', ru: 'Количество человек', it: 'Numero di persone' }[locale]
+    for (const value of ['Test', 'Guest', 'guest@example.com', rental.arrival, `${quantity}: ${rental.quantity}`]) {
+      assert.ok(guest.text.includes(value))
+      assert.ok(guest.html.includes(value))
+    }
     assert.ok(guest.text.startsWith(greeting))
     assert.ok(guest.text.includes('shopid=100040&discode=fursadolomiti'))
     assert.ok(guest.html.includes('shopid=100040&amp;discode=fursadolomiti'))
     assert.equal(guest.html.match(/<a href=/g).length, 3)
     assert.match(guest.html, /15%.*10%.*<strong>FursaDolomiti<\/strong>/)
   }
-  for (const location of ['ortisei', 'santaCristina']) {
+  for (const location of ['unknown', 'santaCristina']) {
     const blocked = await run('en', false, { ...rental, location })
     assert.equal(blocked.status, 400)
     assert.deepEqual(blocked.sent, [])
   }
   assert.equal((await run('en', true, rental)).status, 502)
 
+  const sameAddress = await run('en', false, { ...rental, email: 'booking@fursadolomiti.com' })
+  assert.deepEqual(sameAddress.sent[2].to, ['sundevildi@gmail.com'])
+
   const invalid = await run('ru', false, { ...rental, privacyConsent: false })
   assert.equal(invalid.status, 400)
   assert.deepEqual(invalid.result.fieldErrors, { privacyConsent: 'consent' })
   assert.deepEqual(invalid.sent, [])
+})
+
+test('Ortisei rental emails include the partner booking link in all languages', async () => {
+  const url = 'https://www.sportgardena.com/en/c/ski-rental-booking/?promocode=fursaholiday27'
+  for (const [locale, greeting] of Object.entries({ en: 'Hello!', it: 'Buongiorno!', ru: 'Добрый день!' })) {
+    const rental = { location: 'ortisei', locale, eventType: 'ski_rental_request' }
+    const { sent: mails } = await run(locale, false, rental)
+    assert.equal(mails.length, 3)
+    assert.ok(mails[0].text.includes('Ортизей'))
+    const guest = mails[1]
+    assert.ok(guest.text.startsWith(greeting))
+    assert.ok(guest.text.includes(url))
+    assert.match(guest.text, /SPORT GARDENA.*SG EVERESTSKI.*SG ALPINE RENTAL.*12%.*10%/s)
+    assert.equal(guest.html.match(/<a href=/g).length, 7)
+    assert.doesNotMatch(guest.text, /Dolomiti Adventures|15%|\{booking\}/)
+  }
 })

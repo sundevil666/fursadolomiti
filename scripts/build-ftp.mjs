@@ -25,7 +25,7 @@ writeFileSync(
   `${output}/fursa-release/php/send-email.php`,
   handlerSource.replace(recipientPolicy, "const EXCLUDED_ADMIN_RECIPIENTS = ['sundevildi@gmail.com'];"),
 )
-cpSync('php/selva.json', `${output}/fursa-release/php/selva.json`)
+cpSync('php/rental-emails.json', `${output}/fursa-release/php/rental-emails.json`)
 cpSync('php/email-config.php', `${output}/fursa-release/php/email-config.php`)
 cpSync('php/.htaccess', `${output}/fursa-release/php/.htaccess`)
 cpSync('deployment/.htaccess', `${output}/.htaccess`)

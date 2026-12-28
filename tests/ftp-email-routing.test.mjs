@@ -25,7 +25,7 @@ $_SERVER['REQUEST_METHOD'] = 'POST';
     const file = join(directory, 'send-email.php')
     writeFileSync(file, source)
     if (eventType === 'ski_rental_request') {
-      writeFileSync(join(directory, 'selva.json'), readFileSync(join(dirname(handlerPath), 'selva.json')))
+      writeFileSync(join(directory, 'rental-emails.json'), readFileSync(join(dirname(handlerPath), 'rental-emails.json')))
     }
     const result = JSON.parse(execFileSync('php', [file], {
       encoding: 'utf8',
@@ -205,21 +205,27 @@ test('production sends ski rental requests to Fursa and the guest', () => {
   const rental = { location: 'selva', arrival: '2026-12-13', quantity: '2' }
   const mails = deliver(path, 'guest@example.com', '', 'ski_rental_request', rental)
   assert.equal(mails.length, 2)
+  assert.ok(mails.every(mail => !mail.subject.includes('[Vercel]')))
   assert.deepEqual(mails[0].recipients, ['booking@fursadolomiti.com'])
-  for (const value of ['Сельва-ди-Валь-Гардена', 'guest@example.com', '2026-12-13', 'Количество комплектов: 2']) {
+  for (const value of ['Сельва-ди-Валь-Гардена', 'guest@example.com', '2026-12-13', 'Количество человек: 2']) {
     assert.ok(mails[0].text.includes(value))
   }
 
   for (const [locale, greeting] of Object.entries({ en: 'Hello!', it: 'Buongiorno!', ru: 'Добрый день!' })) {
     const guest = deliver(path, 'guest@example.com', '', 'ski_rental_request', { ...rental, locale })[1]
     assert.deepEqual(guest.recipients, ['guest@example.com'])
+    const quantity = { en: 'Number of people', ru: 'Количество человек', it: 'Numero di persone' }[locale]
+    for (const value of ['Test', 'Guest', 'guest@example.com', rental.arrival, `${quantity}: ${rental.quantity}`]) {
+      assert.ok(guest.text.includes(value))
+      assert.ok(guest.html.includes(value))
+    }
     assert.ok(guest.text.startsWith(greeting))
     assert.ok(guest.text.includes('shopid=100040&discode=fursadolomiti'))
     assert.ok(guest.html.includes('shopid=100040&amp;discode=fursadolomiti'))
     assert.equal(guest.html.match(/<a href=/g).length, 3)
     assert.match(guest.html, /15%.*10%.*<strong>FursaDolomiti<\/strong>/)
   }
-  for (const location of ['ortisei', 'santaCristina']) {
+  for (const location of ['unknown', 'santaCristina']) {
     assert.deepEqual(deliver(path, 'guest@example.com', '', 'ski_rental_request', { ...rental, location }), [])
   }
 
@@ -229,4 +235,21 @@ test('production sends ski rental requests to Fursa and the guest', () => {
   }, true)
   assert.deepEqual(invalid.fieldErrors, { privacyConsent: 'consent' })
   assert.deepEqual(invalid.mails, [])
+})
+
+test('Ortisei rental emails include the partner booking link in all languages', () => {
+  const path = 'dist-ftp/fursa-release/php/send-email.php'
+  const url = 'https://www.sportgardena.com/en/c/ski-rental-booking/?promocode=fursaholiday27'
+  for (const [locale, greeting] of Object.entries({ en: 'Hello!', it: 'Buongiorno!', ru: 'Добрый день!' })) {
+    const rental = { location: 'ortisei', locale, eventType: 'ski_rental_request' }
+    const mails = deliver(path, 'guest@example.com', '', rental.eventType, rental)
+    assert.equal(mails.length, 2)
+    assert.ok(mails[0].text.includes('Ортизей'))
+    const guest = mails[1]
+    assert.ok(guest.text.startsWith(greeting))
+    assert.ok(guest.text.includes(url))
+    assert.match(guest.text, /SPORT GARDENA.*SG EVERESTSKI.*SG ALPINE RENTAL.*12%.*10%/s)
+    assert.equal(guest.html.match(/<a href=/g).length, 7)
+    assert.doesNotMatch(guest.text, /Dolomiti Adventures|15%|\{booking\}/)
+  }
 })

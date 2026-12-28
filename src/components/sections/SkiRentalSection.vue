@@ -6,7 +6,7 @@ import SkiRentalFieldError from './SkiRentalFieldError.vue'
 const { t, locale } = useI18n()
 const submitted = ref(false)
 const locations = ['ortisei', 'santaCristina', 'selva']
-const isLocationAvailable = (location: string) => location === 'selva'
+const isLocationAvailable = (location: string) => __RENTAL_LOCATIONS__.includes(location)
 const defaultLocation = locations.find(isLocationAvailable)
 
 const fields = ['firstName', 'email', 'location', 'privacyConsent'] as const

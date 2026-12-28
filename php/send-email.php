@@ -263,7 +263,10 @@ if ($isSkiRentalRequest || $validationOnly) {
     if ($readText($requestBody['firstName'] ?? null) === '') $fieldErrors['firstName'] = 'required';
     if ($email === '') $fieldErrors['email'] = 'required';
     elseif (preg_match($emailPattern . 'u', $email) !== 1) $fieldErrors['email'] = 'email';
-    if (($requestBody['location'] ?? null) !== 'selva') {
+    $rentals = json_decode(file_get_contents(__DIR__ . '/rental-emails.json'), true, 512, JSON_THROW_ON_ERROR);
+    $location = $requestBody['location'] ?? null;
+    if (!in_array($location, ['ortisei', 'selva'], true)
+        || !str_starts_with($rentals[$location]['links']['{booking}'][1], 'https://')) {
         $fieldErrors['location'] = 'required';
     }
     if (($requestBody['privacyConsent'] ?? null) !== true) $fieldErrors['privacyConsent'] = 'consent';
@@ -304,41 +307,43 @@ $smtpConfig = [
 ];
 
 if ($isSkiRentalRequest) {
-    $locations = [
-        'ortisei' => 'Ортизеи',
-        'santaCristina' => 'Санта-Кристина-Вальгардена',
-        'selva' => 'Сельва-ди-Валь-Гардена',
-    ];
-    $text = implode("\n", [
-        'Имя: ' . $readText($requestBody['firstName']),
-        'Фамилия: ' . ($readText($requestBody['lastName'] ?? null) ?: '—'),
-        'Email: ' . $email,
-        'Место проката: ' . $locations[$requestBody['location']],
-        'Дата приезда: ' . ($readText($requestBody['arrival'] ?? null) ?: '—'),
-        'Количество комплектов: ' . ($readText($requestBody['quantity'] ?? null) ?: '—'),
-        'Согласие на обработку данных: да',
-    ]);
+    $details = static function (array $fields) use ($requestBody, $readText): string {
+        $lines = [];
+        foreach (['firstName', 'lastName', 'email', 'location', 'arrival', 'quantity'] as $key) {
+            $value = $key === 'location' ? $fields[$requestBody['location']] : $readText($requestBody[$key] ?? null);
+            if ($value !== '') $lines[] = $fields[$key] . ': ' . $value;
+        }
+        $lines[] = $fields['consent'];
+        return implode("\n", $lines);
+    };
+    $text = $details($rentals['fields']['ru']);
     $delivery = sendSmtpEmail(
         $smtpConfig,
         $recipients,
         'Заявка на прокат лыж и сноубордов',
         $text,
-        '<p>' . str_replace("\n", '<br>', escapeHtmlValue($text)) . '</p>'
+        '<p>' . str_replace("\n", '<br>', escapeHtmlValue($text)) . '</p>',
+        $email
     );
     if (!$delivery['ok']) jsonResponse(502, ['error' => 'Rental email delivery failed']);
 
-    $selva = json_decode(file_get_contents(__DIR__ . '/selva.json'), true, 512, JSON_THROW_ON_ERROR);
     $locale = in_array($requestBody['locale'] ?? null, ['ru', 'it'], true) ? $requestBody['locale'] : 'en';
-    $copy = $selva[$locale];
+    $rental = $rentals[$location];
+    $copy = $rental[$locale];
+    $fields = $rentals['fields'][$locale];
     $message = implode("\n\n", $copy['paragraphs']);
     $guestText = str_replace('**', '', $message);
     $html = preg_replace('/\*\*(.*?)\*\*/', '<strong>$1</strong>', escapeHtmlValue($message));
     $html = str_replace("\n", '<br>', $html);
-    foreach ($selva['links'] as $key => [$label, $url]) {
+    foreach ($rental['links'] as $key => [$label, $url]) {
         $guestText = str_replace($key, $label . ': ' . $url, $guestText);
         $link = '<a href="' . escapeHtmlValue($url) . '">' . escapeHtmlValue($label) . '</a>';
         $html = str_replace($key, $link, $html);
     }
+    $summary = $details($fields);
+    $guestText .= "\n\n" . $fields['title'] . "\n" . $summary;
+    $html .= '<hr><strong>' . escapeHtmlValue($fields['title']) . '</strong><br>'
+        . str_replace("\n", '<br>', escapeHtmlValue($summary));
     $guest = sendSmtpEmail($smtpConfig, [$email], $copy['subject'], $guestText, $html);
     if (!$guest['ok']) jsonResponse(502, ['error' => 'Rental guest email delivery failed']);
     jsonResponse(200, ['ok' => true]);

@@ -1,0 +1,233 @@
+{
+  "fields": {
+    "en": {
+      "title": "Your request details",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "email": "Email",
+      "location": "Rental location",
+      "arrival": "Planned arrival date",
+      "quantity": "Number of people",
+      "selva": "Selva di Val Gardena",
+      "consent": "Consent to personal data processing: yes",
+      "ortisei": "Ortisei"
+    },
+    "it": {
+      "title": "Riepilogo della richiesta",
+      "firstName": "Nome",
+      "lastName": "Cognome",
+      "email": "Email",
+      "location": "Località di noleggio",
+      "arrival": "Data di arrivo prevista",
+      "quantity": "Numero di persone",
+      "selva": "Selva di Val Gardena",
+      "consent": "Consenso al trattamento dei dati personali: sì",
+      "ortisei": "Ortisei"
+    },
+    "ru": {
+      "title": "Данные вашей заявки",
+      "firstName": "Имя",
+      "lastName": "Фамилия",
+      "email": "Email",
+      "location": "Место проката",
+      "arrival": "Дата приезда",
+      "quantity": "Количество человек",
+      "selva": "Сельва-ди-Валь-Гардена",
+      "consent": "Согласие на обработку данных: да",
+      "ortisei": "Ортизей"
+    }
+  },
+  "selva": {
+    "en": {
+      "subject": "FursaDolomiti — Ski and snowboard rental discounts in Selva",
+      "paragraphs": [
+        "Hello!",
+        "I'm Tatiana, the founder of FursaDolomiti. Thank you so much for visiting my website and getting in touch! I'll be happy to help you enjoy your ski holiday in Val Gardena.",
+        "For your ski or snowboard rental, I work with my trusted local partner, **Dolomiti Adventures – Ski & Snowboard Rental**, conveniently located in the centre of Selva Val Gardena.",
+        "📍 **Address:** Str. Meisules 242, 39048 Selva Val Gardena, Italy",
+        "🗺️ **Google Maps & Directions:**\n{maps}",
+        "🌐 **Official website:**\n{website}",
+        "🏂 **Online booking:**\n{booking}",
+        "Thanks to my partnership, you can enjoy the following discounts:",
+        "• **15% discount** when booking your snowboard or ski equipment online.\n• **10% discount** when renting your equipment directly at the shop. Simply mention the promotional code **FursaDolomiti** at the checkout before paying.",
+        "I wish you a wonderful holiday in Val Gardena!",
+        "Best Regards,",
+        "Tatiana Fursa"
+      ]
+    },
+    "it": {
+      "subject": "FursaDolomiti — Sconti sul noleggio di sci e snowboard a Selva",
+      "paragraphs": [
+        "Buongiorno!",
+        "Sono Tatiana, fondatrice di FursaDolomiti. La ringrazio per aver visitato il mio sito e per avermi contattata! Sarò felice di aiutarla a organizzare al meglio la sua vacanza sulla neve in Val Gardena.",
+        "Per il noleggio di sci e snowboard collaboro con il mio partner di fiducia, **Dolomiti Adventures – Ski & Snowboard Rental**, situato nel centro di Selva Val Gardena.",
+        "📍 **Indirizzo:** Str. Meisules 242, 39048 Selva Val Gardena, Italia",
+        "🗺️ **Google Maps e indicazioni stradali:**\n{maps}",
+        "🌐 **Sito ufficiale:**\n{website}",
+        "🏂 **Prenotazione online:**\n{booking}",
+        "Grazie alla mia collaborazione con questo noleggio, potrà usufruire dei seguenti sconti:",
+        "• **15% di sconto** prenotando online l'attrezzatura da sci o snowboard.\n• **10% di sconto** noleggiando l'attrezzatura direttamente in negozio. Basterà comunicare il codice promozionale **FursaDolomiti** prima di effettuare il pagamento.",
+        "Le auguro una splendida vacanza in Val Gardena!",
+        "Un caro saluto,\n**Tatiana Fursa**"
+      ]
+    },
+    "ru": {
+      "subject": "FursaDolomiti — Скидки на прокат лыж и сноубордов в Сельве",
+      "paragraphs": [
+        "Добрый день!",
+        "Меня зовут Татьяна, я основатель FursaDolomiti. Большое спасибо, что посетили мой сайт и связались со мной! Буду рада помочь вам организовать прекрасный горнолыжный отдых в Валь-Гардене.",
+        "По вопросам проката лыж и сноубордов я сотрудничаю со своим проверенным партнёром **Dolomiti Adventures – Ski & Snowboard Rental**, который находится в центре Сельва-Валь-Гардены.",
+        "📍 **Адрес:** Str. Meisules 242, 39048 Selva Val Gardena, Италия",
+        "🗺️ **Google Maps и маршрут:**\n{maps}",
+        "🌐 **Официальный сайт:**\n{website}",
+        "🏂 **Онлайн-бронирование:**\n{booking}",
+        "Благодаря моему сотрудничеству с этим прокатом вы можете воспользоваться следующими скидками:",
+        "• **Скидка 15%** при онлайн-бронировании горнолыжного оборудования или сноуборда.\n• **Скидка 10%** при аренде оборудования непосредственно в магазине. Для получения скидки достаточно назвать промокод **FursaDolomiti** перед оплатой.",
+        "Желаю вам прекрасного отдыха в Валь-Гардене!",
+        "С наилучшими пожеланиями,\n**Татьяна Фурса**"
+      ]
+    },
+    "links": {
+      "{maps}": [
+        "Google Maps",
+        "https://www.google.com/maps/search/?api=1&query=Dolomiti+Adventures+Selva+Val+Gardena"
+      ],
+      "{website}": [
+        "Winter 26-27 — Dolomiti Adventures shop - HERO Shop",
+        "https://www.dolomiti-adventures.com/"
+      ],
+      "{booking}": [
+        "Easyrent",
+        "https://easyresv3.wintersteiger.at/index_easyrent.php?shopid=100040&discode=fursadolomiti"
+      ]
+    }
+  },
+  "ortisei": {
+    "en": {
+      "subject": "FursaDolomiti — Ski and snowboard rental discounts in Ortisei",
+      "paragraphs": [
+        "Hello!",
+        "I'm Tatiana, the founder of FursaDolomiti. Thank you so much for visiting my website and getting in touch! I'll be happy to help you enjoy your ski holiday in Val Gardena.",
+        "For your ski or snowboard rental, I work with my trusted local partner, **Sport Gardena – Ski & Snowboard Rental**, which has three conveniently located rental shops in Ortisei.",
+        "You can choose the location closest to your accommodation or preferred ski lift.",
+        "**SPORT GARDENA – Main Store**",
+        "Located in the centre of Ortisei, in Sant'Antonio Square, just 50 metres from the escalators leading to the Seceda cable car.",
+        "📍 **Address:** Str. Rezia 110, 39046 Ortisei, Italy",
+        "🗺️ **Google Maps & Directions:**\n{maps1}",
+        "🌐 **Official website:**\n{website1}",
+        "**SG EVERESTSKI**",
+        "Specialising in high-quality ski and snowboard equipment, with convenient private parking.",
+        "📍 **Address:** Str. Rezia 224, 39046 Ortisei, Italy",
+        "🗺️ **Google Maps & Directions:**\n{maps2}",
+        "🌐 **Official website:**\n{website2}",
+        "**SG ALPINE RENTAL**",
+        "Conveniently located next to the Alpe di Siusi cable car, with heated ski storage lockers.",
+        "📍 **Address:** Str. Setil 5/1, 39046 Ortisei, Italy",
+        "🗺️ **Google Maps & Directions:**\n{maps3}",
+        "🌐 **Official website:**\n{website3}",
+        "**⛷️ Online booking with my exclusive discount:**\n{booking}",
+        "Thanks to my partnership, you can enjoy the following discounts:",
+        "• **12% discount** when booking your ski or snowboard equipment online using the link above.",
+        "• **10% discount** when renting your equipment directly at one of the three shops. Simply mention the promotional code **FursaDolomiti** before paying.",
+        "Free equipment delivery and collection at your accommodation are also available upon request.",
+        "I wish you a wonderful holiday in Val Gardena!",
+        "Warm regards,",
+        "**Tatiana Fursa**"
+      ]
+    },
+    "it": {
+      "subject": "FursaDolomiti — Sconti sul noleggio di sci e snowboard a Ortisei",
+      "paragraphs": [
+        "Buongiorno!",
+        "Sono Tatiana, fondatrice di FursaDolomiti. La ringrazio per aver visitato il mio sito e per avermi contattata! Sarò felice di aiutarla a organizzare al meglio la sua vacanza sulla neve in Val Gardena.",
+        "Per il noleggio di sci e snowboard collaboro con il mio partner di fiducia, **Sport Gardena – Ski & Snowboard Rental**, che dispone di tre punti di noleggio a Ortisei.",
+        "Potrà scegliere il noleggio più vicino al suo alloggio o all'impianto sciistico che preferisce.",
+        "**SPORT GARDENA – Negozio principale**",
+        "Situato nel centro di Ortisei, in Piazza Sant'Antonio, a soli 50 metri dalle scale mobili che conducono alla cabinovia del Seceda.",
+        "📍 **Indirizzo:** Str. Rezia 110, 39046 Ortisei, Italia",
+        "🗺️ **Google Maps e indicazioni stradali:**\n{maps1}",
+        "🌐 **Sito ufficiale:**\n{website1}",
+        "**SG EVERESTSKI**",
+        "Specializzato nel noleggio di sci e snowboard di alta qualità, con comodo parcheggio privato.",
+        "📍 **Indirizzo:** Str. Rezia 224, 39046 Ortisei, Italia",
+        "🗺️ **Google Maps e indicazioni stradali:**\n{maps2}",
+        "🌐 **Sito ufficiale:**\n{website2}",
+        "**SG ALPINE RENTAL**",
+        "Situato accanto alla cabinovia dell'Alpe di Siusi, con deposito sci dotato di armadietti riscaldati.",
+        "📍 **Indirizzo:** Str. Setil 5/1, 39046 Ortisei, Italia",
+        "🗺️ **Google Maps e indicazioni stradali:**\n{maps3}",
+        "🌐 **Sito ufficiale:**\n{website3}",
+        "**⛷️ Prenotazione online con il mio sconto esclusivo:**\n{booking}",
+        "Grazie alla mia collaborazione con Sport Gardena, potrà usufruire dei seguenti sconti:",
+        "• **12% di sconto** prenotando online l'attrezzatura da sci o snowboard tramite il link sopra indicato.",
+        "• **10% di sconto** noleggiando l'attrezzatura direttamente presso uno dei tre negozi. Basterà comunicare il codice promozionale **FursaDolomiti** prima di effettuare il pagamento.",
+        "Su richiesta è disponibile anche il servizio gratuito di consegna e ritiro dell'attrezzatura presso il suo alloggio.",
+        "Le auguro una splendida vacanza in Val Gardena!",
+        "Un caro saluto,",
+        "**Tatiana Fursa**"
+      ]
+    },
+    "ru": {
+      "subject": "FursaDolomiti — Скидки на прокат лыж и сноубордов в Ортизеи",
+      "paragraphs": [
+        "Добрый день!",
+        "Меня зовут Татьяна, я основатель FursaDolomiti. Большое спасибо, что посетили мой сайт и связались со мной! Буду рада помочь вам организовать прекрасный горнолыжный отдых в Валь-Гардене.",
+        "По вопросам проката лыж и сноубордов я сотрудничаю со своим проверенным партнёром **Sport Gardena – Ski & Snowboard Rental**, у которого есть три пункта проката в Ортизеи.",
+        "Вы можете выбрать прокат, расположенный ближе всего к вашему отелю, апартаментам или удобному для вас подъёмнику.",
+        "**SPORT GARDENA – Главный магазин**",
+        "Расположен в самом центре Ортизеи, на площади Сант-Антонио, всего в 50 метрах от эскалаторов, ведущих к подъёмнику Сечеда (Seceda).",
+        "📍 **Адрес:** Str. Rezia 110, 39046 Ortisei, Италия",
+        "🗺️ **Google Maps и маршрут:**\n{maps1}",
+        "🌐 **Официальный сайт:**\n{website1}",
+        "**SG EVERESTSKI**",
+        "Специализируется на прокате высококачественного горнолыжного оборудования и сноубордов. Имеется удобная частная парковка.",
+        "📍 **Адрес:** Str. Rezia 224, 39046 Ortisei, Италия",
+        "🗺️ **Google Maps и маршрут:**\n{maps2}",
+        "🌐 **Официальный сайт:**\n{website2}",
+        "**SG ALPINE RENTAL**",
+        "Расположен рядом с подъёмником Альпе-ди-Сьюзи (Alpe di Siusi). Имеется депозит для хранения горнолыжного оборудования с подогреваемыми шкафчиками.",
+        "📍 **Адрес:** Str. Setil 5/1, 39046 Ortisei, Италия",
+        "🗺️ **Google Maps и маршрут:**\n{maps3}",
+        "🌐 **Официальный сайт:**\n{website3}",
+        "**⛷️ Онлайн-бронирование с моей эксклюзивной скидкой:**\n{booking}",
+        "Благодаря моему сотрудничеству со Sport Gardena вы можете воспользоваться следующими скидками:",
+        "• **Скидка 12%** при онлайн-бронировании горнолыжного оборудования или сноуборда по указанной выше ссылке.",
+        "• **Скидка 10%** при оформлении проката непосредственно в одном из трёх магазинов. Для получения скидки достаточно назвать промокод **FursaDolomiti** перед оплатой.",
+        "По предварительному запросу также предоставляется бесплатная доставка оборудования в ваш отель или апартаменты и его возврат в прокат после окончания отдыха.",
+        "Желаю вам прекрасного отдыха в Валь-Гардене!",
+        "С наилучшими пожеланиями,",
+        "**Татьяна Фурса**"
+      ]
+    },
+    "links": {
+      "{maps1}": [
+        "Google Maps",
+        "https://www.google.com/maps/search/?api=1&query=Sport+Gardena%2C+Str.+Rezia+110%2C+39046+Ortisei%2C+Italy"
+      ],
+      "{website1}": [
+        "Sports Gear, Ski & Bike Rental & Guiding | Sport Gardena",
+        "https://www.sportgardena.com/en/"
+      ],
+      "{maps2}": [
+        "Google Maps",
+        "https://www.google.com/maps/search/?api=1&query=SG+Everestski%2C+Str.+Rezia+224%2C+39046+Ortisei%2C+Italy"
+      ],
+      "{website2}": [
+        "Everestski - Ski Rental Ortisei Val Gardena",
+        "https://www.everestski.com/en/"
+      ],
+      "{maps3}": [
+        "Google Maps",
+        "https://www.google.com/maps/search/?api=1&query=SG+Alpine+Rental%2C+Str.+Setil+5%2F1%2C+39046+Ortisei%2C+Italy"
+      ],
+      "{website3}": [
+        "Ski Rental Ortisei Val Gardena Italy - Alpine Rental",
+        "https://www.alpinerental.it/"
+      ],
+      "{booking}": [
+        "Ski Rental Ortisei Val Gardena - Online Booking | Sport Gardena",
+        "https://www.sportgardena.com/en/c/ski-rental-booking/?promocode=fursaholiday27"
+      ]
+    }
+  }
+}
