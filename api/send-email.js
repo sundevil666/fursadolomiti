@@ -6,7 +6,7 @@ const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 const readRentalText = (value) => (typeof value === 'string' ? value.trim() : '')
 
-export const availableRentalLocations = ['ortisei', 'selva'].filter(
+export const availableRentalLocations = ['ortisei', 'santaCristina', 'selva'].filter(
   (location) => rentals[location].links['{booking}'][1].startsWith('https://'),
 )
 
@@ -135,7 +135,7 @@ export default async function handler(request, response) {
       let guestText = message.replaceAll('**', '')
       let html = escapeHtml(message).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replaceAll('\n', '<br>')
       for (const [key, [label, url]] of Object.entries(rental.links)) {
-        guestText = guestText.replace(key, label + ': ' + url)
+        guestText = guestText.replace(key, url.startsWith('mailto:') ? label : label + ': ' + url)
         html = html.replace(key, '<a href="' + escapeHtml(url) + '">' + escapeHtml(label) + '</a>')
       }
       const fields = rentals.fields[locale]

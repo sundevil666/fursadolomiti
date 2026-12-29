@@ -10,7 +10,8 @@
       "quantity": "Number of people",
       "selva": "Selva di Val Gardena",
       "consent": "Consent to personal data processing: yes",
-      "ortisei": "Ortisei"
+      "ortisei": "Ortisei",
+      "santaCristina": "Santa Cristina Valgardena"
     },
     "it": {
       "title": "Riepilogo della richiesta",
@@ -22,7 +23,8 @@
       "quantity": "Numero di persone",
       "selva": "Selva di Val Gardena",
       "consent": "Consenso al trattamento dei dati personali: sì",
-      "ortisei": "Ortisei"
+      "ortisei": "Ortisei",
+      "santaCristina": "Santa Cristina Valgardena"
     },
     "ru": {
       "title": "Данные вашей заявки",
@@ -34,7 +36,8 @@
       "quantity": "Количество человек",
       "selva": "Сельва-ди-Валь-Гардена",
       "consent": "Согласие на обработку данных: да",
-      "ortisei": "Ортизей"
+      "ortisei": "Ортизей",
+      "santaCristina": "Санта-Кристина-Вальгардена"
     }
   },
   "selva": {
@@ -227,6 +230,93 @@
       "{booking}": [
         "Ski Rental Ortisei Val Gardena - Online Booking | Sport Gardena",
         "https://www.sportgardena.com/en/c/ski-rental-booking/?promocode=fursaholiday27"
+      ]
+    }
+  },
+  "santaCristina": {
+    "en": {
+      "subject": "FursaDolomiti — Ski and snowboard rental in Santa Cristina – 10% discount",
+      "paragraphs": [
+        "Hello!",
+        "I'm Tatiana, the founder of FursaDolomiti. Thank you so much for visiting my website and getting in touch! I'll be happy to help you enjoy your ski holiday in Val Gardena.",
+        "For your ski or snowboard rental, I work with my trusted local partner, **Ski Armin – Ski & Snowboard Rental**, conveniently located in the centre of Santa Cristina Valgardena, on the main street.",
+        "The rental shop offers high-quality equipment from leading brands, professional advice and personalised service.",
+        "📍 **Address:** Str. Dursan 108, 39047 Santa Cristina Valgardena, Italy",
+        "🗺️ **Google Maps & Directions:**\n{maps}",
+        "🌐 **Official website:**\n{website}",
+        "📞 **Phone:** +39 0471 792199",
+        "📧 **Email:** {email}",
+        "⛷️ **Online booking:**\n{booking}",
+        "Thanks to my partnership with Ski Armin, you can enjoy a **10% discount** on your ski or snowboard rental.",
+        "• **Online booking:** enter the promotional code **FursaDolomiti** in the field “Remarks on the reservation”.\n• **In-store rental:** simply mention the promotional code **FursaDolomiti** before paying.",
+        "The rental shop also offers equipment delivery to your accommodation after fitting and collection at the end of your holiday.",
+        "I wish you a wonderful holiday in Val Gardena!",
+        "Warm regards,",
+        "**Tatiana Fursa**"
+      ]
+    },
+    "it": {
+      "subject": "FursaDolomiti — Noleggio sci e snowboard a Santa Cristina – sconto del 10%",
+      "paragraphs": [
+        "Buongiorno!",
+        "Sono Tatiana, fondatrice di FursaDolomiti. La ringrazio per aver visitato il mio sito e per avermi contattata! Sarò felice di aiutarla a organizzare al meglio la sua vacanza sulla neve in Val Gardena.",
+        "Per il noleggio di sci e snowboard collaboro con il mio partner di fiducia, **Ski Armin – Ski & Snowboard Rental**, situato nel centro di Santa Cristina Valgardena, sulla strada principale.",
+        "È un noleggio che offre attrezzatura di ottima qualità, un'ampia scelta delle migliori marche, consulenza professionale e assistenza personalizzata.",
+        "📍 **Indirizzo:** Str. Dursan 108, 39047 Santa Cristina Valgardena, Italia",
+        "🗺️ **Google Maps e indicazioni stradali:**\n{maps}",
+        "🌐 **Sito ufficiale:**\n{websiteIt}",
+        "📞 **Telefono:** +39 0471 792199",
+        "📧 **Email:** {email}",
+        "⛷️ **Prenotazione online:**\n{booking}",
+        "Grazie alla mia collaborazione con Ski Armin, potrà usufruire di uno **sconto del 10%** sul noleggio di sci e snowboard.",
+        "• **Prenotazione online:** inserisca il codice promozionale **FursaDolomiti** nel campo “Note sulla prenotazione” (Remarks on the reservation).\n• **Noleggio in negozio:** basterà comunicare il codice promozionale **FursaDolomiti** prima di effettuare il pagamento.",
+        "Il noleggio offre inoltre il servizio di consegna dell'attrezzatura presso il suo alloggio, dopo la prova in negozio, e il ritiro al termine della vacanza.",
+        "Le auguro una splendida vacanza in Val Gardena!",
+        "Un caro saluto,",
+        "**Tatiana Fursa**"
+      ]
+    },
+    "ru": {
+      "subject": "FursaDolomiti — Прокат лыж и сноубордов в Санта-Кристине — скидка 10%",
+      "paragraphs": [
+        "Добрый день!",
+        "Меня зовут Татьяна, я основатель FursaDolomiti. Большое спасибо, что посетили мой сайт и связались со мной! Буду рада помочь вам организовать прекрасный горнолыжный отдых в Валь-Гардене.",
+        "По вопросам проката лыж и сноубордов я сотрудничаю со своим проверенным партнёром **Ski Armin – Ski & Snowboard Rental**, который находится в центре Санта-Кристины, на главной улице.",
+        "В прокате представлен широкий выбор высококачественного горнолыжного оборудования ведущих мировых брендов. Опытные специалисты помогут вам подобрать оборудование с учётом вашего уровня катания и индивидуальных предпочтений.",
+        "📍 **Адрес:** Str. Dursan 108, 39047 Santa Cristina Valgardena, Италия",
+        "🗺️ **Google Maps и маршрут:**\n{maps}",
+        "🌐 **Официальный сайт:**\n{website}",
+        "📞 **Телефон:** +39 0471 792199",
+        "📧 **Электронная почта:** {email}",
+        "⛷️ **Онлайн-бронирование:**\n{booking}",
+        "Благодаря моему сотрудничеству со Ski Armin вы можете получить **скидку 10%** на прокат лыж и сноубордов.",
+        "• **При онлайн-бронировании:** укажите промокод **FursaDolomiti** в поле «Примечания к бронированию» (Remarks on the reservation).\n• **При оформлении проката непосредственно в магазине:** достаточно назвать промокод **FursaDolomiti** перед оплатой.",
+        "После примерки оборудования в магазине сотрудники проката могут доставить его в ваш отель или апартаменты, а также забрать по окончании вашего отдыха.",
+        "Желаю вам прекрасного отдыха в Валь-Гардене!",
+        "С наилучшими пожеланиями,",
+        "**Татьяна Фурса**"
+      ]
+    },
+    "links": {
+      "{maps}": [
+        "Google Maps",
+        "https://www.google.com/maps/search/?api=1&query=Ski+Armin+Dursan+108+Santa+Cristina+Valgardena"
+      ],
+      "{website}": [
+        "Ski rental S. Cristina Valgardena Ski Armin",
+        "https://www.skiarmin.com/en/"
+      ],
+      "{websiteIt}": [
+        "Noleggio sci S. Cristina Valgardena Ski Armin",
+        "https://www.skiarmin.com/it/"
+      ],
+      "{email}": [
+        "info@skiarmin.com",
+        "mailto:info@skiarmin.com"
+      ],
+      "{booking}": [
+        "Online Booking - Ski & Bike Armin",
+        "https://www.skiarmin.com/en/online-booking/"
       ]
     }
   }

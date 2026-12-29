@@ -265,7 +265,7 @@ if ($isSkiRentalRequest || $validationOnly) {
     elseif (preg_match($emailPattern . 'u', $email) !== 1) $fieldErrors['email'] = 'email';
     $rentals = json_decode(file_get_contents(__DIR__ . '/rental-emails.json'), true, 512, JSON_THROW_ON_ERROR);
     $location = $requestBody['location'] ?? null;
-    if (!in_array($location, ['ortisei', 'selva'], true)
+    if (!in_array($location, ['ortisei', 'santaCristina', 'selva'], true)
         || !str_starts_with($rentals[$location]['links']['{booking}'][1], 'https://')) {
         $fieldErrors['location'] = 'required';
     }
@@ -336,7 +336,7 @@ if ($isSkiRentalRequest) {
     $html = preg_replace('/\*\*(.*?)\*\*/', '<strong>$1</strong>', escapeHtmlValue($message));
     $html = str_replace("\n", '<br>', $html);
     foreach ($rental['links'] as $key => [$label, $url]) {
-        $guestText = str_replace($key, $label . ': ' . $url, $guestText);
+        $guestText = str_replace($key, str_starts_with($url, 'mailto:') ? $label : $label . ': ' . $url, $guestText);
         $link = '<a href="' . escapeHtmlValue($url) . '">' . escapeHtmlValue($label) . '</a>';
         $html = str_replace($key, $link, $html);
     }

@@ -225,7 +225,7 @@ test('production sends ski rental requests to Fursa and the guest', () => {
     assert.equal(guest.html.match(/<a href=/g).length, 3)
     assert.match(guest.html, /15%.*10%.*<strong>FursaDolomiti<\/strong>/)
   }
-  for (const location of ['unknown', 'santaCristina']) {
+  for (const location of ['unknown', '']) {
     assert.deepEqual(deliver(path, 'guest@example.com', '', 'ski_rental_request', { ...rental, location }), [])
   }
 
@@ -251,5 +251,25 @@ test('Ortisei rental emails include the partner booking link in all languages', 
     assert.match(guest.text, /SPORT GARDENA.*SG EVERESTSKI.*SG ALPINE RENTAL.*12%.*10%/s)
     assert.equal(guest.html.match(/<a href=/g).length, 7)
     assert.doesNotMatch(guest.text, /Dolomiti Adventures|15%|\{booking\}/)
+  }
+})
+
+test('Santa Cristina rental emails include Ski Armin instructions in all languages', () => {
+  const path = 'dist-ftp/fursa-release/php/send-email.php'
+  const url = 'https://www.skiarmin.com/en/online-booking/'
+  for (const [locale, greeting] of Object.entries({ en: 'Hello!', it: 'Buongiorno!', ru: 'Добрый день!' })) {
+    const rental = { location: 'santaCristina', locale, eventType: 'ski_rental_request' }
+    const mails = deliver(path, 'guest@example.com', '', rental.eventType, rental)
+    assert.equal(mails.length, 2)
+    assert.ok(mails[0].text.includes('Санта-Кристина-Вальгардена'))
+    const guest = mails[1]
+    assert.ok(guest.text.startsWith(greeting))
+    assert.ok(guest.text.includes(url))
+    assert.match(guest.text, /Ski Armin.*10%.*FursaDolomiti.*Remarks on the reservation.*FursaDolomiti/s)
+    assert.ok(guest.html.includes(`href="https://www.skiarmin.com/${locale === 'it' ? 'it' : 'en'}/"`))
+    assert.ok(guest.html.includes('href="mailto:info@skiarmin.com"'))
+    assert.ok(guest.html.includes('Ski+Armin+Dursan+108+Santa+Cristina+Valgardena'))
+    assert.ok(guest.html.includes('+39 0471 792199'))
+    assert.doesNotMatch(guest.text, /mailto:|12%|15%|\{\w+\}/)
   }
 })
