@@ -80,10 +80,13 @@ test('every configured widget begins with personal details and opens only after 
   }
 })
 
-test('Somont is published with request booking', () => {
-  const hotel = hotels.find(h => h.id === 'somont')
-  assert.equal(hotel.publicationStatus, 'published')
-  assert.equal(hotel.bookingRequest, true)
+test('Somont and Diamant are published with request booking', () => {
+  for (const id of ['somont', 'diamant']) {
+    const hotel = hotels.find(h => h.id === id)
+    assert.equal(hotel.bookingUrl, '')
+    assert.equal(hotel.publicationStatus, 'published')
+    assert.equal(hotel.bookingRequest, true)
+  }
 })
 
 test('all accommodation cards use the same localized bonus booking label', () => {
@@ -102,7 +105,7 @@ test('all accommodation cards use the same localized bonus booking label', () =>
 })
 
 test('request-only hotels require dates and guests, then stay on confirmation', async () => {
-  for (const id of ['chalet-zenit', 'chalet-lum-dor', 'chalet-invictus', 'villa-carolina', 'somont']) {
+  for (const id of ['chalet-zenit', 'chalet-lum-dor', 'chalet-invictus', 'villa-carolina', 'somont', 'diamant']) {
     const { s, requests, redirects, fill } = setup()
     s.openBookingModal(id); fill()
     assert.equal(s.isRequestHotel.value, true)
@@ -131,15 +134,6 @@ test('Luna uses the same contact fields as Portillo before redirecting with attr
   const target = new URL(redirects[0])
   assert.equal(target.hostname, 'booking.hotel-luna.com')
   assert.equal(target.searchParams.get('canale'), 'FURSADOLOMITI')
-})
-
-test('Diamant uses the short form and redirects directly to online booking', async () => {
-  const { s, requests, redirects, fill } = setup()
-  s.openBookingModal('diamant'); fill()
-  assert.equal(s.isRequestHotel.value, false)
-  await s.submitBookingRequest()
-  assert.equal(requests[0].bookingMode, 'redirect')
-  assert.equal(new URL(redirects[0]).hostname, 'booking.hoteldiamant.it')
 })
 
 test('a blocked booking tab leaves a direct link on the confirmation', async () => {

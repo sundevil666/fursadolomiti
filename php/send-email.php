@@ -364,6 +364,7 @@ $emailImages = [
     'chalet-zenit' => 'https://fursadolomiti.com/chalet-zenit/chalet-zenit1.png',
     'villa-carolina' => 'https://fursadolomiti.com/villa-carolina/villa-carolina1.jpg',
     'somont' => 'https://fursadolomiti.com/somont/somont-2.webp',
+    'diamant' => 'https://fursadolomiti.com/diamant/diamant-gallery-1.webp',
 ];
 $normalizedHotelImage = $emailImages[$normalizedHotelId] ?? trim((string) ($requestBody['hotelImage'] ?? ''));
 $normalizedLocale = trim((string) ($requestBody['locale'] ?? '')) ?: 'Not available';
@@ -378,6 +379,7 @@ $hotelRecipients = [
     'chalet-invictus' => 'info@chaletinvictus.it',
     'villa-carolina' => 'info@villa-carolina.com',
     'somont' => 'info@hotelsomont.com',
+    'diamant' => 'info@diamantsparesort.it',
 ];
 $bookingMode = trim((string) ($requestBody['bookingMode'] ?? ''));
 $hotelRecipient = !$isWidgetTrackingEvent && !in_array($bookingMode, ['widget', 'redirect'], true) ? ($hotelRecipients[$normalizedHotelId] ?? null) : null;

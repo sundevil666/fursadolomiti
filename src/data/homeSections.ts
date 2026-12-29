@@ -298,7 +298,8 @@ export const hotelPreviews: HotelPreview[] = [
   },
   {
     id: 'diamant',
-    publicationStatus: 'preview',
+    publicationStatus: 'published',
+    bookingRequest: true,
     category: 'fourStar',
     images: [
       '/diamant/diamant-gallery-1.webp',
@@ -307,7 +308,7 @@ export const hotelPreviews: HotelPreview[] = [
       '/diamant/diamant-gallery-4.webp',
     ],
     promoCode: '',
-    bookingUrl: 'https://booking.hoteldiamant.it/?skd-language-code=en',
+    bookingUrl: '',
     bookingParams: {
       promoCode: 'promo_code',
     },

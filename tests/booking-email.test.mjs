@@ -197,6 +197,7 @@ test('admin mail identifies each configured email destination', async () => {
   for (const [hotelId, address] of [
     ['chalet-zenit', 'info@chaletzenit.it'],
     ['villa-carolina', 'info@villa-carolina.com'],
+    ['diamant', 'info@diamantsparesort.it'],
     ['chalet-invictus', 'info@chaletinvictus.it'],
   ]) {
     const { sent, status } = await run('en', false, { hotelId, bookingMode: 'request' })
