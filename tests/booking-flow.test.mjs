@@ -105,7 +105,7 @@ test('all accommodation cards use the same localized bonus booking label', () =>
 })
 
 test('request-only hotels require dates and guests, then stay on confirmation', async () => {
-  for (const id of ['chalet-zenit', 'chalet-lum-dor', 'chalet-invictus', 'villa-carolina', 'somont', 'diamant']) {
+  for (const id of ['chalet-zenit', 'chalet-lum-dor', 'chalet-invictus', 'chalet-ski', 'villa-carolina', 'somont', 'diamant']) {
     const { s, requests, redirects, fill } = setup()
     s.openBookingModal(id); fill()
     assert.equal(s.isRequestHotel.value, true)

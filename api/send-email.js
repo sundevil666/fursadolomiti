@@ -205,6 +205,7 @@ export default async function handler(request, response) {
   const normalizedPromoCode = String(promoCode || '').trim()
   const emailImages = new Map([
     ['chalet-zenit', 'https://fursadolomiti.com/chalet-zenit/chalet-zenit1.png'],
+    ['chalet-ski', 'https://fursadolomiti.com/chalet-ski/chalet-ski-1.jpg'],
     ['villa-carolina', 'https://fursadolomiti.com/villa-carolina/villa-carolina1.jpg'],
     ['somont', 'https://fursadolomiti.com/somont/somont-2.webp'],
     ['diamant', 'https://fursadolomiti.com/diamant/diamant-gallery-1.webp'],
@@ -220,6 +221,7 @@ export default async function handler(request, response) {
     ['chalet-zenit', 'info@chaletzenit.it'],
     ['chalet-lum-dor', 'info@lumdor.it'],
     ['chalet-invictus', 'info@chaletinvictus.it'],
+    ['chalet-ski', 'info@chaletski.it'],
     ['villa-carolina', 'info@villa-carolina.com'],
     ['somont', 'info@hotelsomont.com'],
     ['diamant', 'info@diamantsparesort.it'],

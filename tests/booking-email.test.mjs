@@ -196,6 +196,7 @@ test('Vercel Invictus requests route the hotel template to admins and retain the
 test('admin mail identifies each configured email destination', async () => {
   for (const [hotelId, address] of [
     ['chalet-zenit', 'info@chaletzenit.it'],
+    ['chalet-ski', 'info@chaletski.it'],
     ['villa-carolina', 'info@villa-carolina.com'],
     ['diamant', 'info@diamantsparesort.it'],
     ['chalet-invictus', 'info@chaletinvictus.it'],

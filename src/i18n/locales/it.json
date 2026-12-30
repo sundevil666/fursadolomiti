@@ -243,6 +243,32 @@
           "Spettacolare vista panoramica sul Sassolungo"
         ]
       },
+      "chaletSki": {
+        "name": "Chalet Ski",
+        "location": "Selva di Val Gardena",
+        "description": "Situato direttamente sulla celebre pista di Coppa del Mondo Saslong, Chalet Ski è un esclusivo chalet di 65 m² dal raffinato design alpino contemporaneo, ideale per una vacanza all'insegna del lusso e del relax.",
+        "featuresLabel": "Caratteristiche:",
+        "features": [
+          "Ski-in & Ski-out – accesso diretto al Sellaronda",
+          "Spa privata – sauna finlandese e Jacuzzi panoramica",
+          "Uso esclusivo – due camere matrimoniali e due bagni, fino a 4 ospiti",
+          "Privacy e panorama – giardino privato con splendida vista sul Sassolungo"
+        ],
+        "stats": [
+          {
+            "icon": "groups",
+            "value": "4"
+          },
+          {
+            "icon": "bed",
+            "value": "2"
+          },
+          {
+            "icon": "shower",
+            "value": "2"
+          }
+        ]
+      },
       "villaCarolina": {
         "name": "Villa Carolina",
         "location": "Selva di Val Gardena",

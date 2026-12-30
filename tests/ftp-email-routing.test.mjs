@@ -39,7 +39,7 @@ $_SERVER['REQUEST_METHOD'] = 'POST';
 }
 
 test('FTP artifact excludes Sundevil from admin and hotel copies but preserves guest delivery', () => {
-  for (const [id, hotel] of [['chalet-lum-dor', 'info@lumdor.it'], ['chalet-zenit', 'info@chaletzenit.it'], ['villa-carolina', 'info@villa-carolina.com'], ['somont', 'info@hotelsomont.com'], ['diamant', 'info@diamantsparesort.it']]) {
+  for (const [id, hotel] of [['chalet-lum-dor', 'info@lumdor.it'], ['chalet-zenit', 'info@chaletzenit.it'], ['chalet-ski', 'info@chaletski.it'], ['villa-carolina', 'info@villa-carolina.com'], ['somont', 'info@hotelsomont.com'], ['diamant', 'info@diamantsparesort.it']]) {
     for (const email of ['guest@example.com', 'sundevildi@gmail.com']) {
       const mails = deliver('dist-ftp/fursa-release/php/send-email.php', email, id)
       assert.equal(mails.length, 3)
@@ -104,6 +104,7 @@ test('FTP admin, guest and hotel emails use the same intact hotel image URL', ()
     ['chalet-lum-dor', 'chalet-lum-dor/lum-dor-1.jpg'],
     ['chalet-invictus', 'chalet-invictus/invictus-1.jpg'],
     ['chalet-zenit', 'chalet-zenit/chalet-zenit1.png'],
+    ['chalet-ski', 'chalet-ski/chalet-ski-1.jpg'],
     ['villa-carolina', 'villa-carolina/villa-carolina1.jpg'],
     ['somont', 'somont/somont-2.webp'],
     ['diamant', 'diamant/diamant-gallery-1.webp'],
