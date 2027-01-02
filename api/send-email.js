@@ -110,7 +110,8 @@ export default async function handler(request, response) {
     const details = (fields) => {
       const lines = []
       for (const key of ['firstName', 'lastName', 'email', 'location', 'arrival', 'quantity']) {
-        const value = key === 'location' ? fields[request.body.location] : readRentalText(request.body[key])
+        let value = key === 'location' ? fields[request.body.location] : readRentalText(request.body[key])
+        if (key === 'arrival') value = value.replace(/^(\d{4})-(\d{2})-(\d{2})$/, '$3.$2.$1')
         if (value) lines.push(`${fields[key]}: ${value}`)
       }
       return [...lines, fields.consent].join('\n')

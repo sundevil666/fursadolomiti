@@ -311,6 +311,7 @@ if ($isSkiRentalRequest) {
         $lines = [];
         foreach (['firstName', 'lastName', 'email', 'location', 'arrival', 'quantity'] as $key) {
             $value = $key === 'location' ? $fields[$requestBody['location']] : $readText($requestBody[$key] ?? null);
+            if ($key === 'arrival') $value = preg_replace('/^(\d{4})-(\d{2})-(\d{2})$/', '$3.$2.$1', $value);
             if ($value !== '') $lines[] = $fields[$key] . ': ' . $value;
         }
         $lines[] = $fields['consent'];

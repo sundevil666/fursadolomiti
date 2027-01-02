@@ -204,12 +204,12 @@ test('PHP rejects missing or unaccepted consent before sending email', () => {
 
 test('production sends ski rental requests to Fursa and the guest', () => {
   const path = 'dist-ftp/fursa-release/php/send-email.php'
-  const rental = { location: 'selva', arrival: '2026-12-13', quantity: '2' }
+  const rental = { location: 'selva', arrival: '2026-03-07', quantity: '2' }
   const mails = deliver(path, 'guest@example.com', '', 'ski_rental_request', rental)
   assert.equal(mails.length, 2)
   assert.ok(mails.every(mail => !mail.subject.includes('[Vercel]')))
   assert.deepEqual(mails[0].recipients, ['booking@fursadolomiti.com'])
-  for (const value of ['Сельва-ди-Валь-Гардена', 'guest@example.com', '2026-12-13', 'Количество человек: 2']) {
+  for (const value of ['Сельва-ди-Валь-Гардена', 'guest@example.com', '07.03.2026', 'Количество человек: 2']) {
     assert.ok(mails[0].text.includes(value))
   }
 
@@ -217,7 +217,7 @@ test('production sends ski rental requests to Fursa and the guest', () => {
     const guest = deliver(path, 'guest@example.com', '', 'ski_rental_request', { ...rental, locale })[1]
     assert.deepEqual(guest.recipients, ['guest@example.com'])
     const quantity = { en: 'Number of people', ru: 'Количество человек', it: 'Numero di persone' }[locale]
-    for (const value of ['Test', 'Guest', 'guest@example.com', rental.arrival, `${quantity}: ${rental.quantity}`]) {
+    for (const value of ['Test', 'Guest', 'guest@example.com', '07.03.2026', `${quantity}: ${rental.quantity}`]) {
       assert.ok(guest.text.includes(value))
       assert.ok(guest.html.includes(value))
     }

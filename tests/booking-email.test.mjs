@@ -299,14 +299,14 @@ test('Vercel sends a valid ski rental request to admins and the guest', async ()
   const rental = {
     eventType: 'ski_rental_request',
     location: 'selva',
-    arrival: '2026-12-13',
+    arrival: '2026-03-07',
     quantity: '3',
   }
   const { status, sent } = await run('ru', false, rental)
   assert.equal(status, 200)
   assert.equal(sent.length, 3)
   assert.deepEqual(sent[0].to, ['booking@fursadolomiti.com', 'sundevildi@gmail.com'])
-  for (const value of ['Сельва-ди-Валь-Гардена', body.email, '2026-12-13', 'Количество человек: 3']) {
+  for (const value of ['Сельва-ди-Валь-Гардена', body.email, '07.03.2026', 'Количество человек: 3']) {
     assert.ok(sent[0].text.includes(value))
   }
 
@@ -319,7 +319,7 @@ test('Vercel sends a valid ski rental request to admins and the guest', async ()
     assert.equal(preview.html, guest.html)
     assert.equal(guest.to, body.email)
     const quantity = { en: 'Number of people', ru: 'Количество человек', it: 'Numero di persone' }[locale]
-    for (const value of ['Test', 'Guest', 'guest@example.com', rental.arrival, `${quantity}: ${rental.quantity}`]) {
+    for (const value of ['Test', 'Guest', 'guest@example.com', '07.03.2026', `${quantity}: ${rental.quantity}`]) {
       assert.ok(guest.text.includes(value))
       assert.ok(guest.html.includes(value))
     }
